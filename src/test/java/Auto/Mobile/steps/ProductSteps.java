@@ -36,7 +36,6 @@ public class ProductSteps {
 
         int itemsEnCarro = Integer.parseInt(contadorCarrito.getText());
 
-        // Asumiendo que esta es la única acción, la validación estricta sería que itemsEnCarro = unidades.
         Assert.assertEquals("El contador del carrito no refleja la cantidad agregada.",
                 unidades, itemsEnCarro);
     }

@@ -3,10 +3,7 @@ package Auto.Mobile.config;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.remote.DesiredCapabilities;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.net.URL;
-import java.time.Duration;
 
 public class DriverFactory {
     public static AndroidDriver driver;
@@ -14,7 +11,7 @@ public class DriverFactory {
 
     public static WebDriver GetDriver() {
         return driver;
-    };
+    }
     public static void initializeDriver() throws Exception {
         DesiredCapabilities cap = new DesiredCapabilities();
 
@@ -28,16 +25,9 @@ public class DriverFactory {
         cap.setCapability("appium:noReset", true);
         cap.setCapability("appium:app", "C:\\Users\\germa\\Desktop\\Clases\\NTTDATA\\Examen\\Apps/mda-2.0.2-23.apk");
 
-
-        // 2. Conectarse al servidor Appium (normalmente en el puerto 4723)
         URL url = new URL("http://127.0.0.1:4723/wd/hub");
 
         driver = new AndroidDriver(url, cap);
-
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 
-    public static void quitDriver() {
-            driver.quit();
-        }
-    }
+}
